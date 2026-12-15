@@ -1,0 +1,142 @@
+<html>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"
+type="text/javascript" charset="utf-8"></script>
+ <head>
+  <style>
+    
+  /*centered text background color*/
+
+    body{
+      background-color: cornsilk;
+      text-align: center;
+    }
+    
+    /*button cosmetics*/
+    button{
+      background-color: red; 
+  color: cornsilk;             
+  font-size: 20px;          
+  font-weight: bold;
+  padding: 10px 20px;                    
+  border-radius: 8px;       
+  cursor: pointer;         
+  margin-bottom: 20px;      
+    }
+  </style>
+ 
+ <!--header-->
+ </head>
+ <body>
+ 
+ <h1 style="color: red; font-size: 100px; -webkit-text-stroke: 1px black;">
+    F1 Start Time Tester
+  </h1>
+
+  <div style="display: flex; justify-content: space-around; align-items: flex-start; max-width: 1500px; margin: 0 auto; gap: 40px;">
+
+   <div style="flex: 1; text-align: center;">  
+
+
+  <!--variable displays + buttons-->
+   <p style="color: black; font-size: 35px;">
+   <b> Reaction Time: <span id="reaction-time"></span>ms</b>
+   <br>
+   <button id="connectbutton" onclick="start()">Refresh Reaction Time</button>
+   </p>
+
+
+
+<!--F1 emoji-->
+<div style="font-size: 150px; line-height: 1;">
+    🏁🏎️💨
+
+</div>
+</div>
+
+
+
+<!--leaderboard-->
+    <div style="flex: 1; border: 3px solid red; border-radius: 12px; margin-right: 40px;">
+      
+      <h2 style="color: red; font-size: 35px; border-bottom: 2px solid black; padding: 5px;">
+         Top 10 Best Times
+      </h2>
+
+      <ol id="best-times-list" style="font-size: 26px; font-weight: bold; text-align: left; padding-left: 40px; line-height: 1.6;">
+        <li>No times recorded yet</li>
+      </ol>
+
+      <button onclick="clearLeaderboard()" style="background-color: #333; font-size: 15px; padding: 8px 15px; margin-top: 10px; margin-bottom: 0;">
+        Reset Leaderboard
+      </button>
+      </div>
+      </div>
+  
+
+
+<!--id/token-->
+<script>
+    // global variables
+    var deviceID = "proton_photon";
+    var accessToken = "703a8012a0001f55eca325b101b64a00e9dd1969";
+    var baseURL = "https://api.particle.io/v1/devices/"
+
+     
+    var bestTimes = JSON.parse(localStorage.getItem("f1BestTimes")) || [];
+    renderLeaderboard();
+    
+    
+    function start(objButton) {
+      var varName = "reaction_time"; 
+      $.ajax({
+        url: baseURL + deviceID + '/' + varName,
+        headers: {'Authorization': 'Bearer ' + accessToken},
+        method: 'GET',
+        success: function(resp) {
+          document.getElementById("reaction-time").innerText = resp.result;
+
+          var time = parseFloat(resp.result);
+          if (!isNaN(time) && time > 0) {
+            updateLeaderboard(time);
+          }
+        },
+        error: function(err) {
+          alert("Error fetching variable: " + JSON.stringify(err.responseJSON || err.statusText));
+        }
+      });
+    }
+
+
+         function updateLeaderboard(newTime) {
+      bestTimes.push(newTime);
+      bestTimes.sort(function(a, b) { return a - b; });
+      bestTimes = bestTimes.slice(0, 10);
+      localStorage.setItem("f1BestTimes", JSON.stringify(bestTimes));
+      renderLeaderboard();
+    }
+
+    function renderLeaderboard() {
+      var listElement = document.getElementById("best-times-list");
+      listElement.innerHTML = "";
+      if (bestTimes.length === 0) {
+        listElement.innerHTML = "<li>No times recorded yet</li>";
+        return;
+      }
+      for (var i = 0; i < bestTimes.length; i++) {
+        var li = document.createElement("li");
+        li.innerText = bestTimes[i] + " ms"; 
+        listElement.appendChild(li);
+      }
+    }
+
+    function clearLeaderboard() {
+      bestTimes = [];
+      localStorage.removeItem("f1BestTimes");
+      renderLeaderboard();
+    }
+
+  </script>
+  </body>
+  </html>
+
