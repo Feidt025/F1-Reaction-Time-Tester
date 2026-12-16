@@ -17,7 +17,7 @@ A collaborative Arduino Uno–based Formula 1 start-light reaction time tester f
 ![HTML Cloud Dashboard](F1-Reaction-Time-Dashboard.png)
 
 ## Hardware Prototype
-![F1 Reaction Tester](F1%20tester.png)
+![F1 Reaction Tester](F1TesterPhoto.png)
 
 ## Hardware Schematic
 ![F1 Reaction Tester](F1Schematic.png)
