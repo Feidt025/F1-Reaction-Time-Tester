@@ -1,6 +1,6 @@
 # IoT F1 Reaction Time Tester
 
-A collaborative Arduino Uno–based Formula 1 start-light reaction time tester featuring a 3-LED sequential light gantry, physical pushbutton input, and an HTML web dashboard powered by cloud variables.
+A cloud-connected Formula 1 start-light reaction time tester built on a Particle Photon 2 microcontroller for **EE 1301** at the University of Minnesota. Features a 3-LED sequential WS2812B NeoPixel gantry, millisecond-accurate timing, a Top-10 leaderboard, and a live HTML web dashboard synced via Particle Cloud events.
 
 ## My Role & Contributions
 * **Web Dashboard & Cloud Integration (Lead):** Designed and built the complete HTML user interface and integrated cloud variables to display reaction times and system status remotely.
@@ -25,4 +25,5 @@ A collaborative Arduino Uno–based Formula 1 start-light reaction time tester f
 ## Project Files
 * **Web Interface (My Code):** [F1TimerFinal.html](F1TimerFinal.html)
 * **Arduino Firmware:** [EE1301FinalProjectCode.cpp](EE1301FinalProjectCode.cpp)
+* **KiCad Schematic:** [wiring-diagram.kicad_sch](F1Reactionschematic.kicad_sch)
 
