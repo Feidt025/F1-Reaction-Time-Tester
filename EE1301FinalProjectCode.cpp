@@ -1,6 +1,6 @@
 /* 
  * EE1301 Final Project
- * Author: Owen Fradette, Even Feidt, and Grady Hyde
+ * Author: Owen Fradette, Evan Feidt, and Grady Hyde
  * Date: 12/8/2026
  * For comprehensive documentation and examples, please visit:
  * https://docs.particle.io/firmware/best-practices/firmware-template/
